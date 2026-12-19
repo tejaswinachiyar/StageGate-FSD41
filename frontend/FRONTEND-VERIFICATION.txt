@@ -1,0 +1,24 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> stagegate-fsd41-frontend@1.0.0 test
+> node --test test/*.test.js
+
+✔ request unwraps the API envelope (9.082033ms)
+✔ write request forwards CSRF cookie token (1.012029ms)
+✔ review-order rejection is reported as an API error (1.391508ms)
+✔ network error receives useful connection feedback (0.399095ms)
+✔ draft has no active review stage (2.666727ms)
+✔ Level 1 is active when first submitted (0.26203ms)
+✔ Level 2 active after Level 1 approval (0.313045ms)
+✔ Level 1 rejection leaves Level 2 unreached (0.263702ms)
+✔ Final approval shows both stages approved (0.348932ms)
+✔ action permissions come from server response (0.220642ms)
+✔ no stage exists past the final step (0.231962ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.083102

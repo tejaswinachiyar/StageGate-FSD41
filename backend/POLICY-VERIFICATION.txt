@@ -1,0 +1,23 @@
+PASS owner can edit and submit a draft
+PASS another submitter cannot edit
+PASS reviewers cannot review a draft
+PASS assigned Level 1 reviewer can approve and reject
+PASS Level 2 cannot act before Level 1
+PASS submitter cannot approve own submission
+PASS unassigned Level 1 reviewer cannot decide
+PASS first-stage approval advances but does not finalize
+PASS first-stage rejection is final
+PASS Level 2 available only with Level 1 approval
+PASS Level 1 cannot decide twice
+PASS second-stage approval is final sign-off
+PASS second-stage rejection is final
+PASS forged second stage missing approval is blocked
+PASS forged stage cannot transition
+PASS prior rejection never unlocks next stage
+PASS wrong prior stage ID cannot unlock second stage
+PASS finalized states allow no edits or reviews
+PASS deleted draft is inert
+PASS same person cannot review twice, even after role change
+PASS duplicate stage IDs rejected
+PASS policy obeys persisted stage count rather than hardcoded Level 2 finalization
+Policy checks: 22 PASS, 0 FAIL

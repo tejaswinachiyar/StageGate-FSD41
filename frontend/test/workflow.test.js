@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {stageProgress,stageLabel,hasAction,currentStage} from '../src/workflow.js';
+const stages=[{id:'LEVEL_1',label:'Level 1 review'},{id:'LEVEL_2',label:'Level 2 review'}];
+test('draft has no active review stage',()=>assert.deepEqual(stageProgress({status:'DRAFT',stages,reviews:[],stageIndex:0}).map(s=>s.status),['waiting','waiting']));
+test('Level 1 is active when first submitted',()=>assert.deepEqual(stageProgress({status:'PENDING',stages,reviews:[],stageIndex:0}).map(s=>s.status),['current','waiting']));
+test('Level 2 active after Level 1 approval',()=>{const s={status:'PENDING',stages,stageIndex:1,reviews:[{stageId:'LEVEL_1',decision:'APPROVE'}]};assert.deepEqual(stageProgress(s).map(s=>s.status),['approved','current']);assert.equal(stageLabel(s),'Level 2 review');});
+test('Level 1 rejection leaves Level 2 unreached',()=>assert.deepEqual(stageProgress({status:'REJECTED',stages,reviews:[{stageId:'LEVEL_1',decision:'REJECT'}]}).map(s=>s.status),['rejected','waiting']));
+test('Final approval shows both stages approved',()=>assert.deepEqual(stageProgress({status:'APPROVED',stages,reviews:stages.map(s=>({stageId:s.id,decision:'APPROVE'}))}).map(s=>s.status),['approved','approved']));
+test('action permissions come from server response',()=>{assert.equal(hasAction({allowedActions:['SUBMIT']},'APPROVE'),false);assert.equal(hasAction({allowedActions:['APPROVE']},'APPROVE'),true);assert.equal(hasAction(null,'APPROVE'),false);});
+test('no stage exists past the final step',()=>assert.equal(currentStage({stageIndex:2,stages}),null));

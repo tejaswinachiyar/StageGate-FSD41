@@ -1,0 +1,8 @@
+{
+  "id": "fsd41-v1",
+  "name": "Sequential two-level review",
+  "stages": [
+    {"id": "LEVEL_1", "label": "Level 1 review", "reviewerRole": "REVIEWER_LEVEL_1"},
+    {"id": "LEVEL_2", "label": "Level 2 final sign-off", "reviewerRole": "REVIEWER_LEVEL_2"}
+  ]
+}

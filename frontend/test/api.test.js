@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {request,ApiError} from '../src/api.js';
+test('request unwraps the API envelope',async()=>{globalThis.fetch=async(path,options)=>{assert.equal(path,'/api/dashboard');assert.equal(options.credentials,'same-origin');return new Response(JSON.stringify({success:true,data:{total:2}}));};assert.deepEqual(await request('/api/dashboard'),{total:2});});
+test('write request forwards CSRF cookie token',async()=>{globalThis.document={cookie:'XSRF-TOKEN=encoded%20token'};globalThis.fetch=async(path,options)=>{assert.equal(options.headers['X-XSRF-TOKEN'],'encoded token');assert.equal(options.headers['Content-Type'],'application/json');assert.equal(options.body,'{"version":1}');return new Response(JSON.stringify({success:true,data:1}));};assert.equal(await request('/api/submissions/a/submit',{method:'POST',body:{version:1}}),1);});
+test('review-order rejection is reported as an API error',async()=>{globalThis.fetch=async()=>new Response(JSON.stringify({success:false,code:'REVIEW_ORDER',message:'Earlier review required'}),{status:409});await assert.rejects(request('/api/submissions/a'),e=>e instanceof ApiError&&e.status===409&&e.code==='REVIEW_ORDER');});
+test('network error receives useful connection feedback',async()=>{globalThis.fetch=async()=>{throw Error('connection failed');};await assert.rejects(request('/api/dashboard'),e=>e instanceof ApiError&&e.code==='CONNECTION');});
