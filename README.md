@@ -78,3 +78,39 @@ For the live API test run `python3 scripts/verify_api.py` with the same DEMO_PAS
 - Frontend repository: pending creation
 - Backend live URL: pending deployment
 - Frontend live URL: pending deployment
+
+## Live Application
+
+- Frontend: https://stage-gate-fsd-41.vercel.app
+- Backend: https://stagegate-fsd41-backend.onrender.com
+- API Health: https://stagegate-fsd41-backend.onrender.com/api/health
+- GitHub: https://github.com/tejaswinachiyar/StageGate-FSD41
+
+## Frontend
+
+React 19, Vite, responsive CSS and REST API integration.
+
+To run locally:
+1. Open the frontend directory.
+2. Run npm install.
+3. Run npm run dev.
+
+## Faculty Evaluation
+
+| Role | Demo Account |
+|---|---|
+| Submitter | asha@stagegate.test |
+| Level 1 Reviewer | ravi@stagegate.test |
+| Level 2 Reviewer | meena@stagegate.test |
+
+Demo passwords are shared privately with faculty.
+
+New users can register as Submitters.
+
+## Deployment Architecture
+
+Vercel (React) → Render (Spring Boot) → MongoDB Atlas
+
+Both frontend and backend are maintained in this repository.
+
+Note: The free backend may take a minute or longer to start after inactivity.
